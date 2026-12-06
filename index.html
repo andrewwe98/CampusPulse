@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Discover what is happening on campus with CampusPulse." />
+    <title>CampusPulse — Campus events, in the moment</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <aside class="sidebar">
+        <a class="brand" href="#top"><span>C</span> campuspulse</a>
+        <nav><a class="active" href="#discover">⌕ <b>Discover</b></a><a href="#activity">◷ <b>My activity</b></a><a href="#map">⌖ <b>Campus map</b></a><button id="create">＋ <b>Create event</b></button></nav>
+        <div class="account"><span class="avatar">AM</span><div><strong>Alex Morgan</strong><small>@alexmorgan</small></div></div>
+      </aside>
+      <section class="content" id="top">
+        <header><label>⌕ <input id="search" placeholder="Search events, clubs, or places" /></label><button>◌</button><button>♧</button></header>
+        <div class="content-inner" id="discover">
+          <section class="intro"><div><p>THURSDAY, OCTOBER 17</p><h1>Hey Alex, what’s <i>happening?</i></h1><small>Your campus is buzzing — 24 things are happening this week.</small></div><button class="dark" id="create2">＋ Create event</button></section>
+          <section class="hero"><div class="hero-art"><em>good<br>things<br>happen<br>here</em></div><div><p class="lime">● HAPPENING TODAY</p><h2>Golden Hour<br>on the Quad</h2><span>Music, food trucks, and a little sunshine.<br>Bring a friend or make one there.</span><p>◷ <b>5:30 – 8:00 PM</b> &nbsp;&nbsp; ⌖ <b>The Quad</b></p></div><button id="feature">View event →</button></section>
+          <section class="explore"><div><h2>Explore what’s on</h2><small>Find your next favorite thing.</small></div><div class="toggle"><button class="on" id="mapview">⌖ Map</button><button id="listview">☷ List</button></div></section>
+          <section class="filters"><div id="chips"><button class="selected">All</button><button>Social</button><button>Tech</button><button>Wellness</button><button>Arts</button><button>Sports</button></div><select id="sort"><option>Soonest</option><option>Most popular</option></select></section>
+          <section id="map" class="map"><div class="road r1"></div><div class="road r2"></div><div class="lake"></div><span class="label l1">THE QUAD</span><span class="label l2">LIBRARY</span><span class="label l3">STUDENT CENTER</span><button class="pin coral" data-id="1" style="left:40%;top:44%">●</button><button class="pin violet" data-id="2" style="left:69%;top:29%">✦</button><button class="pin mint" data-id="3" style="left:22%;top:24%">☼</button><button class="pin sun" data-id="4" style="left:59%;top:69%">♫</button><button class="pin blue" data-id="5" style="left:81%;top:62%">●</button></section>
+          <section id="list" class="list hidden"></section>
+        </div>
+      </section>
+      <aside class="details" id="activity"><div class="event-art">☀<button>♡</button></div><div class="details-inner"><p id="when">Today · 5:30 PM</p><h2 id="title">Golden Hour Social</h2><small id="place">⌖ The Quad · 4 min walk</small><p id="description">Lawn games, iced coffee, and a very good excuse to meet someone new.</p><div class="host"><b>S</b><span><small>HOSTED BY</small><strong>Student Life</strong></span><button>Following</button></div><div class="capacity"><span>◉ ◉ ◉ <b id="going">83 people going</b></span><em id="spots">37 spots left</em></div><div class="bar"><i id="bar" style="width:69%"></i></div><button class="dark register" id="register">Register now <b>→</b></button><button class="check" id="check">▣ Check in with QR</button><div class="chat"><strong>Discussion <i>2</i></strong><p><b>MC</b> Maya Chen <small>Anyone else bringing a blanket?</small></p><p><b>JL</b> Jordan Lee <small>Yep — and I heard there will be cold brew ☀️</small></p><form id="chatForm"><input placeholder="Join the conversation..." /><button>↑</button></form></div></div>
+      </aside>
+    </main>
+    <dialog id="modal"><button class="close">×</button><p>CREATE SOMETHING GOOD</p><h2>Bring campus together.</h2><form id="eventForm"><label>Event name<input name="title" required placeholder="e.g. Clay & Chai"></label><label>Venue<input name="venue" required placeholder="e.g. Arts Annex"></label><label>Category<select name="category"><option>Social</option><option>Tech</option><option>Wellness</option><option>Arts</option></select></label><label>Capacity<input name="capacity" type="number" min="1" value="40"></label><label class="full">Description<textarea name="description" placeholder="What should people know?"></textarea></label><button class="dark">Publish event →</button></form></dialog>
+    <div id="toast"></div><script src="app.js"></script>
+  </body>
+</html>
