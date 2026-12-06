@@ -4,7 +4,10 @@ import './styles.css';
 import './feedback.css';
 
 const categories = ['All', 'Social', 'Tech', 'Wellness', 'Arts', 'Sports', 'Career'];
-const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
+const apiBaseUrl = (
+  import.meta.env.VITE_API_BASE_URL
+  || (import.meta.env.PROD ? 'https://campuspulse-api-orci.onrender.com' : '')
+).replace(/\/$/, '');
 const blankEvent = { title: '', description: '', eventDate: '', startTime: '18:00', endTime: '20:00', category: 'Social', venue: '', locationLabel: '', latitude: '41.8784', longitude: '-87.6295', capacity: '40', coverImage: '' };
 const initials = (name = '') => name.split(/\s+/).map((part) => part[0]).join('').slice(0, 2).toUpperCase() || 'CP';
 const dateLabel = (date) => new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric' }).format(new Date(`${date}T12:00:00`));
