@@ -4,6 +4,7 @@ import './styles.css';
 import './feedback.css';
 
 const categories = ['All', 'Social', 'Tech', 'Wellness', 'Arts', 'Sports', 'Career'];
+const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
 const blankEvent = { title: '', description: '', eventDate: '', startTime: '18:00', endTime: '20:00', category: 'Social', venue: '', locationLabel: '', latitude: '41.8784', longitude: '-87.6295', capacity: '40', coverImage: '' };
 const initials = (name = '') => name.split(/\s+/).map((part) => part[0]).join('').slice(0, 2).toUpperCase() || 'CP';
 const dateLabel = (date) => new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric' }).format(new Date(`${date}T12:00:00`));
@@ -12,7 +13,7 @@ const timeLabel = (time) => new Intl.DateTimeFormat(undefined, { hour: 'numeric'
 function App() {
   const [user, setUser] = useState(null), [events, setEvents] = useState([]), [selectedId, setSelectedId] = useState(null), [token, setToken] = useState(() => localStorage.getItem('campuspulse_token')), [mode, setMode] = useState('signup'), [search, setSearch] = useState(''), [category, setCategory] = useState('All'), [sort, setSort] = useState('soonest'), [available, setAvailable] = useState(false), [view, setView] = useState('map'), [notice, setNotice] = useState(''), [eventForm, setEventForm] = useState(null), [profileOpen, setProfileOpen] = useState(false), [attendees, setAttendees] = useState(null), [messages, setMessages] = useState([]), [message, setMessage] = useState(''), [checkin, setCheckin] = useState('');
   const flash = (text) => { setNotice(text); setTimeout(() => setNotice(''), 3500); };
-  const api = async (url, options = {}) => { let response; try { response = await fetch(url, { ...options, headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}), ...options.headers } }); } catch { throw new Error('CampusPulse API is offline. Start MongoDB and run npm run dev.'); } const data = await response.json(); if (!response.ok) throw new Error(data.error || 'Something went wrong.'); return data; };
+  const api = async (url, options = {}) => { let response; try { response = await fetch(`${apiBaseUrl}${url}`, { ...options, headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}), ...options.headers } }); } catch { throw new Error('CampusPulse API is offline. Start MongoDB and run npm run dev.'); } const raw = await response.text(); let data = {}; try { data = raw ? JSON.parse(raw) : {}; } catch { throw new Error(apiBaseUrl ? 'CampusPulse API returned an invalid response.' : 'The GitHub Pages demo needs a deployed Express API. Run the full app locally with npm run dev.'); } if (!response.ok) throw new Error(data.error || `Request failed (${response.status}).`); return data; };
   const loadEvents = () => api('/api/events').then((data) => { setEvents(data.events); setSelectedId((current) => current && data.events.some((event) => event.id === current) ? current : data.events[0]?.id || null); }).catch((error) => flash(error.message));
   useEffect(() => { loadEvents(); if (token) api('/api/me').then((data) => setUser(data.user)).catch(() => { localStorage.removeItem('campuspulse_token'); setToken(null); }); }, []);
   const selected = events.find((event) => event.id === selectedId);

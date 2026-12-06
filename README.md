@@ -26,3 +26,5 @@ The Express API runs on port 4000 and the React client proxies `/api` requests t
 Pushing to `main` publishes the React client through the included GitHub Actions workflow at `https://andrewwe98.github.io/CampusPulse/`.
 
 GitHub Pages hosts static files only, so the deployed demo needs an externally deployed Express API and MongoDB database to support sign-up, events, chat, and registrations. For the complete application, run the local stack above or deploy `server/` to a Node host and set the client API URL accordingly.
+
+When deploying the static client, set `VITE_API_BASE_URL` to the public URL of the Express API at build time. If this variable is omitted, the Pages build will clearly explain that the API is not connected instead of attempting to parse the static 404 page as JSON.
