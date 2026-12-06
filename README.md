@@ -27,10 +27,10 @@ Pushing to `main` publishes the React client through the included GitHub Actions
 
 GitHub Pages hosts static files only, so the deployed demo needs an externally deployed Express API and MongoDB database to support sign-up, events, chat, and registrations. For the complete application, run the local stack above or deploy `server/` to a Node host and set the client API URL accordingly.
 
-When deploying the static client, set `VITE_API_BASE_URL` to the public URL of the Express API at build time. If this variable is omitted, the Pages build will clearly explain that the API is not connected instead of attempting to parse the static 404 page as JSON.
+When deploying the static client, set `VITE_API_BASE_URL` to the public URL of the Express API at build time. The committed Pages configuration defaults to the public CampusPulse Render API; the variable can override that URL for another environment.
 
 ## Deploy the Express API
 
 The included [`render.yaml`](render.yaml) deploys the Express service to Render. Create a MongoDB Atlas database, then create a Render Blueprint from this repository and provide its connection string for `MONGODB_URI`. Render generates `JWT_SECRET` and checks `GET /api/health` during deployment.
 
-After Render provides the public API URL, add it as the GitHub Actions repository variable `VITE_API_BASE_URL` (`Settings` → `Secrets and variables` → `Actions` → `Variables`) and rerun the **Deploy React demo to GitHub Pages** workflow. This binds the Pages client to the live Express/MongoDB API.
+After Render provides the public API URL, add it as the GitHub Actions repository variable `VITE_API_BASE_URL` (`Settings` → `Secrets and variables` → `Actions` → `Variables`) and rerun the **Deploy React demo to GitHub Pages** workflow when you want to point Pages at a different API.
