@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "concurrently \"npm:server\" \"npm:client\"",
-    "server": "node --watch server/index.js",
+    "server": "node server/index.js",
     "client": "vite --config vite.react.config.js",
     "client:build": "vite build --config vite.react.config.js",
     "build": "npm run client:build",
