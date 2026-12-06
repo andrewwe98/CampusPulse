@@ -59,7 +59,8 @@ async function seedCampusEvents(database: D1Database) {
 export async function hashPassword(password: string, salt = crypto.randomUUID()) {
   const bytes = new TextEncoder();
   const material = await crypto.subtle.importKey('raw', bytes.encode(password), 'PBKDF2', false, ['deriveBits']);
-  const derived = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: bytes.encode(salt), iterations: 120000, hash: 'SHA-256' }, material, 256);
+  // Cloudflare Workers enforces a 100k PBKDF2 ceiling; use that supported limit consistently for sign-up and login.
+  const derived = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: bytes.encode(salt), iterations: 100000, hash: 'SHA-256' }, material, 256);
   const output = Array.from(new Uint8Array(derived), (n) => n.toString(16).padStart(2, '0')).join('');
   return `${salt}:${output}`;
 }
